@@ -1,6 +1,6 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 
-export async function GET(request: NextRequest) {
+export async function GET(request) {
   const { searchParams } = new URL(request.url);
   const query = searchParams.get('q');
   const limit = searchParams.get('limit') || '5';
@@ -25,9 +25,9 @@ export async function GET(request: NextRequest) {
     }
 
     const data = await response.json();
-    
+
     // Filter out unnecessary data and format response
-    const formattedData = data.map((item: any) => ({
+    const formattedData = data.map((item) => ({
       display_name: item.display_name,
       lat: item.lat,
       lon: item.lon,
