@@ -1,15 +1,9 @@
 @import "tailwindcss";
+@import 'leaflet/dist/leaflet.css';
 
 :root {
   --background: #ffffff;
   --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -20,7 +14,214 @@
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
+  background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+
+/* Neon Theme Styles */
+.neon-text-glow {
+  text-shadow: 
+    0 0 10px currentColor,
+    0 0 20px currentColor,
+    0 0 40px currentColor,
+    0 0 80px currentColor;
+}
+
+.neon-glow {
+  box-shadow: 
+    0 0 10px rgba(0, 255, 136, 0.3),
+    0 0 20px rgba(0, 255, 136, 0.2),
+    inset 0 0 10px rgba(0, 255, 136, 0.1);
+}
+
+.neon-icon {
+  filter: drop-shadow(0 0 8px currentColor);
+}
+
+.neon-map {
+  filter: brightness(0.9) contrast(1.1) saturate(1.2);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, #00ff88, #bf00ff);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(45deg, #00cc6a, #9900cc);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .neon-text-glow {
+    text-shadow: 
+      0 0 5px currentColor,
+      0 0 10px currentColor,
+      0 0 20px currentColor;
+  }
+}
+
+/* Animation for loading states */
+@keyframes shimmer {
+  0% {
+    background-position: -468px 0;
+  }
+  100% {
+    background-position: 468px 0;
+  }
+}
+
+.shimmer {
+  animation: shimmer 2s infinite linear;
+  background: linear-gradient(to right, #000 4%, #111 25%, #000 36%);
+  background-size: 800px 100%;
+}
+/* Neon Glow Effects for Parking Cards */
+.neon-glow-green {
+  box-shadow: 
+    0 0 10px rgba(0, 255, 136, 0.4),
+    0 0 20px rgba(0, 255, 136, 0.3),
+    0 0 40px rgba(0, 255, 136, 0.2);
+}
+
+.neon-glow-blue {
+  box-shadow: 
+    0 0 10px rgba(0, 162, 255, 0.4),
+    0 0 20px rgba(0, 162, 255, 0.3),
+    0 0 40px rgba(0, 162, 255, 0.2);
+}
+
+.neon-glow-cyan {
+  box-shadow: 
+    0 0 10px rgba(0, 255, 255, 0.4),
+    0 0 20px rgba(0, 255, 255, 0.3),
+    0 0 40px rgba(0, 255, 255, 0.2);
+}
+
+.neon-glow-pink {
+  box-shadow: 
+    0 0 10px rgba(255, 0, 136, 0.4),
+    0 0 20px rgba(255, 0, 136, 0.3),
+    0 0 40px rgba(255, 0, 136, 0.2);
+}
+
+.neon-glow-purple {
+  box-shadow: 
+    0 0 10px rgba(191, 0, 255, 0.4),
+    0 0 20px rgba(191, 0, 255, 0.3),
+    0 0 40px rgba(191, 0, 255, 0.2);
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .neon-text-glow {
+    text-shadow: 
+      0 0 5px currentColor,
+      0 0 10px currentColor;
+  }
+  
+  .neon-glow-green,
+  .neon-glow-blue,
+  .neon-glow-cyan,
+  .neon-glow-pink,
+  .neon-glow-purple {
+    box-shadow: 
+      0 0 5px currentColor,
+      0 0 10px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* Neon Scrollbar for Suggestions */
+.neon-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.neon-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 3px;
+}
+
+.neon-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, #00ff88, #bf00ff);
+  border-radius: 3px;
+}
+
+.neon-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(45deg, #00cc6a, #9900cc);
+}
+
+/* Input placeholder animation */
+input::placeholder {
+  transition: all 0.3s ease;
+}
+
+input:focus::placeholder {
+  transform: translateX(10px);
+  opacity: 0.7;
+}
+
+/* Pulse animation for loading states */
+@keyframes neon-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-neon-pulse {
+  animation: neon-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Glass morphism effect */
+.backdrop-blur-xl {
+  backdrop-filter: blur(24px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .neon-scrollbar {
+    max-height: 60vh;
+  }
+  
+  input {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
 }
