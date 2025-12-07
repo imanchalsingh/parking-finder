@@ -2,7 +2,6 @@
 
 import dynamic from "next/dynamic";
 
-// Dynamically import the Map component with no SSR
 const MapComponent = dynamic(() => import("./Map").then((mod) => mod.Map), {
   ssr: false,
   loading: () => (
